@@ -33,6 +33,7 @@ canvas{width:100%;height:100%;display:block;image-rendering:auto}
 .btn:active{transform:scale(.95)}
 #rot{display:none;position:fixed;inset:0;background:#1b1812;color:#f0e9db;z-index:90;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:18px;font-weight:bold}
 @media (orientation:portrait){#rot{display:flex}}
+#credit{position:fixed;bottom:6px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(240,233,219,.62);pointer-events:none;z-index:5;letter-spacing:.5px;white-space:nowrap}
 </style>
 </head>
 <body data-th="day">
@@ -287,5 +288,6 @@ press("bFire",fire);press("bRope",rope);
 $("startBtn").addEventListener("click",startGame);$("againBtn").addEventListener("click",startGame);
 mkDecor();if(DEMO){setInterval(function(){step(1/30)},33);(function r(){render();requestAnimationFrame(r)})();startGame()}else requestAnimationFrame(loop);
 </script>
+<div id="credit">© جمال أيمن · 2026</div>
 </body>
 </html>
