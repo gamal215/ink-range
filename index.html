@@ -290,5 +290,40 @@ $("startBtn").addEventListener("click",startGame);$("againBtn").addEventListener
 mkDecor();if(DEMO){setInterval(function(){step(1/30)},33);(function r(){render();requestAnimationFrame(r)})();startGame()}else requestAnimationFrame(loop);
 </script>
 <div id="credit">© جمال أيمن · 2026</div>
+<style>/* ===== لوحات ألوان (grade presets) ===== */
+.look-vig{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .35s}
+body[data-look="0"] canvas{filter:saturate(1.16) contrast(1.05) brightness(1.04)}
+body[data-look="0"] .look-vig{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 48%,rgba(20,12,2,.22) 100%)}
+body[data-look="1"] canvas{filter:saturate(1.3) contrast(1.1) sepia(.28) hue-rotate(-8deg) brightness(1.0)}
+body[data-look="1"] .look-vig{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 48%,rgba(20,12,2,.22) 100%)}
+body[data-look="2"] canvas{filter:saturate(1.08) contrast(1.03) brightness(1.06)}
+body[data-look="2"] .look-vig{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 48%,rgba(20,12,2,.22) 100%)}
+body[data-look="3"] canvas{filter:saturate(.86) contrast(1.12) brightness(.86) hue-rotate(-4deg)}
+body[data-look="3"] .look-vig{opacity:1;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 48%,rgba(20,12,2,.22) 100%)}
+.look-btn{position:fixed;left:10px;bottom:10px;z-index:60;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(20,14,8,.72);color:#ffe9c8;font-size:19px;font-family:inherit;display:grid;place-items:center;cursor:pointer}
+.look-btn:active{transform:scale(.94)}
+.look-name{position:fixed;left:60px;bottom:18px;z-index:60;color:#ffe9c8;background:rgba(20,14,8,.72);border-radius:99px;padding:3px 12px;font:600 13px Tahoma,sans-serif;pointer-events:none;opacity:0;transition:opacity .25s}
+.look-name.on{opacity:1}</style>
+
+<script>
+(function () {
+  var NAMES = ["مرسومة","غروب ذهبي","ضحى صافي","ليل قمري"];
+  var cur = 0;
+  try { var v = parseInt(localStorage.getItem('look-grade') || '0', 10); if (v >= 0 && v < NAMES.length) cur = v; } catch (e) { }
+  var vig = document.createElement('div'); vig.className = 'look-vig'; document.body.appendChild(vig);
+  var btn = document.createElement('button'); btn.className = 'look-btn'; btn.type = 'button'; btn.textContent = '\ud83c\udfa8';
+  btn.setAttribute('aria-label', 'لوحة الألوان'); document.body.appendChild(btn);
+  var tag = document.createElement('div'); tag.className = 'look-name'; document.body.appendChild(tag);
+  function paint(show) {
+    document.body.setAttribute('data-look', String(cur));
+    try { localStorage.setItem('look-grade', String(cur)); } catch (e) { }
+    if (show !== false) { tag.textContent = NAMES[cur]; tag.classList.add('on'); clearTimeout(paint._t); paint._t = setTimeout(function () { tag.classList.remove('on'); }, 1600); }
+  }
+  btn.addEventListener('click', function () { cur = (cur + 1) % NAMES.length; paint(); });
+  paint(false);
+  window.__look = function (i) { cur = ((i | 0) % NAMES.length + NAMES.length) % NAMES.length; paint(false); return NAMES[cur]; };
+  window.__looks = NAMES;
+})();
+</script>
 </body>
 </html>
