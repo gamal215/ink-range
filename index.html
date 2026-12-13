@@ -171,8 +171,17 @@ function drawSky2(){if(theme!=="day"){cx.fillStyle="#fff";G.stars.forEach(functi
   if(theme!=="night"){ink(1.5);G.birds.forEach(function(b){var p=proj(b.a,1);if(!p.vis)return;var f=Math.sin(b.ph)*3,y=b.y*H;cx.beginPath();cx.moveTo(p.x-7,y+f);cx.quadraticCurveTo(p.x-3,y-3-f,p.x,y);cx.quadraticCurveTo(p.x+3,y-3-f,p.x+7,y+f);cx.stroke()})}}
 function drawScene(){var P=PAL[theme];drawSky(P);drawSky2();
   /* distant sun disc / moon */
-  cx.fillStyle=theme==="day"?"#f6d45a":"#f0e6c0";var sx=W/2+wrapA(2.4-G.yaw)/(FOV/2)*(W/2);cx.beginPath();cx.arc(sx,H*0.12,14,0,TAU);cx.fill();ink(1.4);cx.stroke();
+  var sx=W/2+wrapA(0.34-G.yaw)/(FOV/2)*(W/2),sy=H*0.12;
+  var warm=theme==="night"?"rgba(178,204,255,":"rgba(255,224,150,";
+  var hg=cx.createRadialGradient(sx,sy,8,sx,sy,132);
+  hg.addColorStop(0,warm+"0.36)");hg.addColorStop(0.42,warm+"0.12)");hg.addColorStop(1,warm+"0)");
+  cx.fillStyle=hg;cx.fillRect(sx-132,sy-132,264,264);
+  cx.fillStyle=theme==="day"?"#f6d45a":"#f0e6c0";cx.beginPath();cx.arc(sx,sy,14,0,TAU);cx.fill();ink(1.4);cx.stroke();
   drawGround(P);
+  var gpy=hyAt(sx)+H*0.05;
+  var gp=cx.createRadialGradient(sx,gpy,4,sx,gpy,175);
+  gp.addColorStop(0,warm+"0.26)");gp.addColorStop(0.45,warm+"0.10)");gp.addColorStop(1,warm+"0)");
+  cx.globalCompositeOperation="screen";cx.fillStyle=gp;cx.fillRect(sx-175,gpy-70,350,230);cx.globalCompositeOperation="source-over";
   var items=[];G.decor.forEach(function(o){var p=proj(o.a,o.d);if(p.vis)items.push({d:o.d,f:function(){var y=groundY(p.x,o.d),s=o.s*7/o.d*1.5;
     if(o.k==="house")drawHouse(p.x,y,s,P);else if(o.k==="tree")drawTree(p.x,y,s,P,o.h);else if(o.k==="rock")drawRock(p.x,y,s,P);else if(o.k==="mill")drawMill(p.x,y,s,P);else if(o.k==="well")drawWell(p.x,y,s,P);else if(o.k==="lamp")drawLamp(p.x,y,s,P);else drawBush(p.x,y,s,P)}})});
   G.targets.forEach(function(t){items.push({d:t.d,f:function(){drawTarget(t)}})});
